@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Core 5e",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Druid",
+      "Paladin",
+      "Ranger",
+      "Sorcerer",
+      "Warlock",
+      "Wizard"
+    ]
+  }
+]

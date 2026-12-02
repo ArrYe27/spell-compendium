@@ -1,0 +1,49 @@
+[
+  {
+    "id": "hb-ember-moth",
+    "name": "Ember Moth",
+    "level": 0,
+    "school": "Conjuration",
+    "components": { "v": true, "s": false, "m": null },
+    "castingTime": "1 action",
+    "range": "30 feet",
+    "duration": "1 minute",
+    "concentration": false,
+    "ritual": false,
+    "classes": ["Druid", "Sorcerer", "Wizard"],
+    "source": "Homebrew Example",
+    "description": "You whisper a spark into the shape of a glowing moth that flutters to a point you choose within range. The moth sheds **dim light** in a 10-foot radius and follows simple one-word commands.\n\nAs a bonus action, you can have the moth dive at a creature within 5 feet of it. The target must succeed on a Dexterity saving throw or take 1d4 fire damage, after which the moth burns out and the spell ends.",
+    "higherLevels": "The moth's damage increases by 1d4 when you reach 5th level (2d4), 11th level (3d4), and 17th level (4d4)."
+  },
+  {
+    "id": "hb-borrowed-minute",
+    "name": "Borrowed Minute",
+    "level": 3,
+    "school": "Divination",
+    "components": { "v": true, "s": true, "m": "a stopped pocket watch worth at least 25 gp" },
+    "castingTime": "1 minute",
+    "range": "Self",
+    "duration": "Concentration, up to 10 minutes",
+    "concentration": true,
+    "ritual": true,
+    "classes": ["Bard", "Wizard"],
+    "source": "Homebrew Example",
+    "description": "You glimpse the next minute of your own future. For the duration, you can't be surprised, and once before the spell ends you can reroll one attack roll, ability check, or saving throw you make, using either result.\n\nWhen the spell ends, you owe the minute back:\n\n- You have disadvantage on initiative rolls until you finish a short or long rest.\n- You can't cast this spell again until the next dawn."
+  },
+  {
+    "id": "hb-gravecall-chorus",
+    "name": "Gravecall Chorus",
+    "level": 5,
+    "school": "Necromancy",
+    "components": { "v": true, "s": true, "m": null },
+    "castingTime": "1 action",
+    "range": "Self (30-foot radius)",
+    "duration": "Instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "classes": ["Bard", "Cleric", "Warlock"],
+    "source": "Homebrew Example",
+    "description": "You sing a single note that the dead answer. Each creature of your choice within 30 feet of you must make a Wisdom saving throw. A target takes 6d8 necrotic damage on a failed save, or half as much damage on a successful one.\n\nA creature reduced to 0 hit points by this spell joins the chorus: until the end of your next turn, its voice echoes from where it fell, and creatures of your choice within 10 feet of that point have disadvantage on Wisdom saving throws.",
+    "higherLevels": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th."
+  }
+]

@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Only the two bundled books are tracked. Any other book file stays on this machine.
+src/data/books/*.json
+!src/data/books/srd.json
+!src/data/books/homebrew-example.json
+src/data/class-groups.local.json
