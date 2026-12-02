@@ -4,15 +4,15 @@ const fs = require("fs");
 
 // Neutral backgrounds (like Crimson) + one strong accent per palette.
 const P = [
+  { id: "crimson", name: "Crimson", swatch: ["#8c2f24", "#e08a7c", "#c98a0c", "#22201c"],
+    light: { bg: "#f7f5f0", surface: "#f3f3f1", text: "#22201c", muted: "#6b665d", border: "#ddd8cd", accent: "#8c2f24", "accent-contrast": "#ffffff", "accent-soft": "#f4e4e1", star: "#b8800b", scrollbar: "#cfc9bc" },
+    dark: { bg: "#17161a", surface: "#212026", text: "#ebe8e1", muted: "#a39e95", border: "#37353d", accent: "#e08a7c", "accent-contrast": "#1b1210", "accent-soft": "#3a2623", star: "#f0b93a", scrollbar: "#3f3d46" } },
   { id: "navy-sky", name: "Navy Sky", swatch: ["#01060f", "#072d59", "#6ec6ff", "#dbf2fc"],
     light: { bg: "#dbf2fc", "bg-end": "#8ac6e8", surface: "#f3f3f1", text: "#072d59", muted: "#2d4a69", border: "#b0d6ea", accent: "#08488a", "accent-contrast": "#ffffff", "accent-soft": "#dceefc", star: "#08488a", scrollbar: "#9ccbe6" },
     dark: { bg: "#072d59", "bg-end": "#01060f", surface: "#031530", text: "#dbf2fc", muted: "#9fbfdc", border: "#1c4677", accent: "#6ec6ff", "accent-contrast": "#04182f", "accent-soft": "#0f3a66", star: "#6ec6ff", scrollbar: "#1f4a7a" } },
   { id: "molten-gold", name: "Molten Gold", swatch: ["#a77e01", "#d59716", "#eba31f", "#8e5203"],
     light: { bg: "#f6f5f2", surface: "#f3f3f1", text: "#1f1d1a", muted: "#66625b", border: "#dcd8d0", accent: "#8e5203", "accent-contrast": "#ffffff", "accent-soft": "#f7ecd6", star: "#b8780c", scrollbar: "#d2cdc3" },
     dark: { bg: "#161514", surface: "#201f1d", text: "#eeebe4", muted: "#a6a196", border: "#36332e", accent: "#eba31f", "accent-contrast": "#1f1503", "accent-soft": "#3a2c12", star: "#eba31f", scrollbar: "#45413a" } },
-  { id: "crimson", name: "Crimson", swatch: ["#8c2f24", "#e08a7c", "#c98a0c", "#22201c"],
-    light: { bg: "#f7f5f0", surface: "#f3f3f1", text: "#22201c", muted: "#6b665d", border: "#ddd8cd", accent: "#8c2f24", "accent-contrast": "#ffffff", "accent-soft": "#f4e4e1", star: "#b8800b", scrollbar: "#cfc9bc" },
-    dark: { bg: "#17161a", surface: "#212026", text: "#ebe8e1", muted: "#a39e95", border: "#37353d", accent: "#e08a7c", "accent-contrast": "#1b1210", "accent-soft": "#3a2623", star: "#f0b93a", scrollbar: "#3f3d46" } },
   { id: "arcane-violet", name: "Arcane Violet", swatch: ["#6a2fa0", "#c79bff", "#e8b84a", "#1c1a21"],
     light: { bg: "#f6f5f7", surface: "#f3f3f1", text: "#1c1a21", muted: "#625e6b", border: "#dbd8e0", accent: "#6a2fa0", "accent-contrast": "#ffffff", "accent-soft": "#efe6f8", star: "#a87a08", scrollbar: "#cfcbd6" },
     dark: { bg: "#161519", surface: "#201f25", text: "#ece9f1", muted: "#a39fac", border: "#36343d", accent: "#c79bff", "accent-contrast": "#1c1030", "accent-soft": "#322548", star: "#e8b84a", scrollbar: "#45424e" } },
