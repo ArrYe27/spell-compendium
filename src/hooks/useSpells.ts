@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
-import { getAllSpells, getClassGroups } from "../data";
+import { getAllSpells, getClassGroups, getCustomSpellIds } from "../data";
 import type { ClassGroup } from "../lib/groupClasses";
 import type { Spell } from "../types/spell";
 
 type SpellsState = {
   spells: Spell[];
   classGroupConfig: ClassGroup[];
+  /** ids of spells made with the in-app form (editable) */
+  customIds: ReadonlySet<string>;
   loading: boolean;
   error: string | null;
 };
@@ -14,6 +16,7 @@ export function useSpells(): SpellsState & { reload: () => void } {
   const [state, setState] = useState<SpellsState>({
     spells: [],
     classGroupConfig: [],
+    customIds: new Set(),
     loading: true,
     error: null,
   });
@@ -21,9 +24,11 @@ export function useSpells(): SpellsState & { reload: () => void } {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([getAllSpells(), getClassGroups()])
-      .then(([spells, classGroupConfig]) => {
-        if (!cancelled) setState({ spells, classGroupConfig, loading: false, error: null });
+    Promise.all([getAllSpells(), getClassGroups(), getCustomSpellIds()])
+      .then(([spells, classGroupConfig, customIds]) => {
+        if (!cancelled) {
+          setState({ spells, classGroupConfig, customIds, loading: false, error: null });
+        }
       })
       .catch((err: unknown) => {
         console.error(err);
@@ -31,6 +36,7 @@ export function useSpells(): SpellsState & { reload: () => void } {
           setState({
             spells: [],
             classGroupConfig: [],
+            customIds: new Set(),
             loading: false,
             error: err instanceof Error ? err.message : String(err),
           });

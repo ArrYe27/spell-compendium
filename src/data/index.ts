@@ -7,7 +7,15 @@ import type { ClassGroup } from "../lib/groupClasses";
 import type { Spell } from "../types/spell";
 import exampleBook from "./books/homebrew-example.json";
 import { mergeBooks, type Book } from "./mergeBooks";
-import { checkBook, readUserBooks, usableBooks, writeUserBooks } from "./userBooks";
+import { validateSpell } from "../lib/validateSpell";
+import {
+  checkBook,
+  readUserBooks,
+  removeSpell,
+  upsertSpell,
+  usableBooks,
+  writeUserBooks,
+} from "./userBooks";
 
 // Every JSON file in ./books is picked up automatically at build time.
 const modules = import.meta.glob<unknown>("./books/*.json", {
@@ -77,6 +85,48 @@ export async function addUserBook(name: string, jsonText: string): Promise<AddBo
 export async function removeUserBook(name: string): Promise<void> {
   writeUserBooks(readUserBooks().filter((b) => b.file !== name));
   cache = null;
+}
+
+/** The stored JSON of one of the visitor's books, for exporting it as a file. */
+export function getUserBookJson(name: string): string | null {
+  const book = readUserBooks().find((b) => b.file === name);
+  return book ? JSON.stringify(book.entries, null, 2) + "\n" : null;
+}
+
+// ---- spells written with the in-app form, kept in one personal book ----
+
+export const MY_SPELLS_FILE = "my-spells.json";
+export const MY_SPELLS_SOURCE = "My Spells";
+
+/** Ids of the spells that can be edited or deleted in the app. */
+export async function getCustomSpellIds(): Promise<Set<string>> {
+  const book = readUserBooks().find((b) => b.file === MY_SPELLS_FILE);
+  return new Set(book ? mergeBooks([book], () => {}).map((s) => s.id) : []);
+}
+
+function writeMySpells(entries: unknown[]): void {
+  const others = readUserBooks().filter((b) => b.file !== MY_SPELLS_FILE);
+  if (entries.length === 0) {
+    writeUserBooks(others);
+  } else {
+    const candidate: Book = { file: MY_SPELLS_FILE, entries };
+    checkBook(usableBooks(builtinBooks(), others, () => {}), candidate); // throws on a duplicate id
+    writeUserBooks([...others, candidate]);
+  }
+  cache = null;
+}
+
+/** Saves a new spell, or replaces the one with id `replaceId`. */
+export async function saveCustomSpell(spell: Spell, replaceId?: string): Promise<void> {
+  const result = validateSpell(spell);
+  if (!result.ok) throw new Error(result.errors.join("; "));
+  const mine = readUserBooks().find((b) => b.file === MY_SPELLS_FILE);
+  writeMySpells(upsertSpell(mine?.entries, spell, replaceId));
+}
+
+export async function deleteCustomSpell(id: string): Promise<void> {
+  const mine = readUserBooks().find((b) => b.file === MY_SPELLS_FILE);
+  writeMySpells(removeSpell(mine?.entries, id));
 }
 
 /** A small valid book, offered as a starting point for writing your own. */

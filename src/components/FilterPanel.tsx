@@ -1,8 +1,10 @@
 import type { SpellFilters } from "../lib/filterSpells";
-import { LEVELS, SCHOOLS } from "../types/spell";
+import { SCHOOLS } from "../types/spell";
 import type { ClassGroup } from "../lib/groupClasses";
 import { ChipGroup } from "./ChipGroup";
+import { Chips } from "./ChipGroup";
 import { ClassFilter } from "./ClassFilter";
+import { Collapsible } from "./Collapsible";
 import { TriToggle } from "./TriToggle";
 
 type Props = {
@@ -13,11 +15,6 @@ type Props = {
 };
 
 const asOptions = (values: readonly string[]) => values.map((v) => ({ value: v, label: v }));
-
-const LEVEL_OPTIONS = LEVELS.map((level) => ({
-  value: level,
-  label: level === 0 ? "Cantrip" : String(level),
-}));
 
 const COMPONENT_FLAGS = [
   { key: "noMaterial", label: "No material" },
@@ -42,18 +39,13 @@ export function FilterPanel({ filters, sources, classGroups, onChange }: Props) 
         </div>
       </fieldset>
 
-      <ChipGroup
-        label="Source"
-        options={asOptions(sources)}
-        selected={filters.sources}
-        onChange={(sources) => onChange({ sources })}
-      />
-      <ChipGroup
-        label="Level"
-        options={LEVEL_OPTIONS}
-        selected={filters.levels}
-        onChange={(levels) => onChange({ levels: [...levels].sort((a, b) => a - b) })}
-      />
+      <Collapsible id="source" label="Source" count={filters.sources.length}>
+        <Chips
+          options={asOptions(sources)}
+          selected={filters.sources}
+          onChange={(sources) => onChange({ sources })}
+        />
+      </Collapsible>
       <ChipGroup
         label="School"
         options={asOptions(SCHOOLS)}

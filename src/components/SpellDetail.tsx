@@ -9,9 +9,19 @@ type Props = {
   favorite: boolean;
   onToggleFavorite: () => void;
   onClose: () => void;
+  /** Present only for spells made with the in-app form. */
+  onEdit?: () => void;
+  onDelete?: () => void;
 };
 
-export function SpellDetail({ spell, favorite, onToggleFavorite, onClose }: Props) {
+export function SpellDetail({
+  spell,
+  favorite,
+  onToggleFavorite,
+  onClose,
+  onEdit,
+  onDelete,
+}: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -85,6 +95,21 @@ export function SpellDetail({ spell, favorite, onToggleFavorite, onClose }: Prop
               <h3>At Higher Levels</h3>
               <Markdown text={spell.higherLevels} />
             </section>
+          )}
+
+          {(onEdit || onDelete) && (
+            <div className="detail-actions">
+              {onEdit && (
+                <button type="button" className="button" onClick={onEdit}>
+                  Edit spell
+                </button>
+              )}
+              {onDelete && (
+                <button type="button" className="button danger" onClick={onDelete}>
+                  Delete spell
+                </button>
+              )}
+            </div>
           )}
         </div>
       </article>

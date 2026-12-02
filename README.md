@@ -21,18 +21,26 @@ npm run build    # type-check and build for production into dist/
 ## Features
 
 - Fuzzy search over spell names and descriptions (Fuse.js)
-- Filters for source book, level, school, class, components, concentration and ritual. Different categories combine with AND; multiple picks inside one category combine with OR.
+- Level tabs (All, Cantrip, 1st to 9th) above a table of spells, each showing how many spells match
+- Filters for source book, school, class, components, concentration and ritual. Different categories combine with AND; multiple picks inside one category combine with OR.
 - Sort by name or level
 - Spell detail view with every field
+- Light, dark or automatic theme (View menu), in a gold colour palette
 - Favorites, saved in your browser's localStorage, with a "favorites only" filter
 - Filters, search, sort and the open spell are kept in the URL, so any view can be bookmarked or shared
+
+## Adding spells in the app
+
+Click **+ Add spell** above the list and fill in the form. The spell is saved to a personal book called "My Spells", stored in your browser only. Open one of your spells to find **Edit spell** and **Delete spell**.
+
+To back your spells up or share them, use the ↓ button next to `my-spells.json` in the **Your books** panel. That downloads a book file that anyone can load with **Load book file…**.
 
 ## Adding your own books in the browser
 
 You don't need to clone the project to use your own spells. In the **Your books** panel at the bottom of the filters:
 
 1. Click **Example file** to download a small book you can edit, or write your own JSON file in the format described below.
-2. Click **Add book…** and pick one or more `.json` files.
+2. Click **Load book file…** and pick one or more `.json` files.
 
 The spells appear straight away, with the book in the Source filter. Uploaded books are saved in that browser's local storage only: they are never sent to a server, other visitors can't see them, and they don't follow you to another device or browser. Adding a file with the same name replaces the earlier copy; the ✕ button removes a book.
 

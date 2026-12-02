@@ -2,6 +2,7 @@
  * Books a visitor adds through the "Your books" panel. They live only in
  * that browser's localStorage and are never sent anywhere.
  */
+import type { Spell } from "../types/spell";
 import { mergeBooks, type Book } from "./mergeBooks";
 
 const STORAGE_KEY = "spell-compendium:user-books";
@@ -74,4 +75,41 @@ export function usableBooks(builtin: Book[], user: Book[], warn: (m: string) => 
     }
   }
   return accepted;
+}
+
+// ---- spells written with the in-app form ----
+
+/** The spell entries of a book in either file form (plain array or { spells }). */
+function spellEntries(entries: unknown): unknown[] {
+  if (Array.isArray(entries)) return entries;
+  const spells = (entries as { spells?: unknown } | null)?.spells;
+  return Array.isArray(spells) ? spells : [];
+}
+
+const hasId = (entry: unknown, id: string) => (entry as { id?: unknown } | null)?.id === id;
+
+/** Adds a spell, or replaces the entry whose id is `replaceId`. Returns a new list. */
+export function upsertSpell(entries: unknown, spell: Spell, replaceId?: string): unknown[] {
+  const list = spellEntries(entries);
+  const index = replaceId === undefined ? -1 : list.findIndex((e) => hasId(e, replaceId));
+  return index >= 0 ? list.map((e, i) => (i === index ? spell : e)) : [...list, spell];
+}
+
+export function removeSpell(entries: unknown, id: string): unknown[] {
+  return spellEntries(entries).filter((e) => !hasId(e, id));
+}
+
+/** A unique "my-..." id slug for a new spell name. */
+export function makeSpellId(name: string, taken: ReadonlySet<string>): string {
+  const slug = name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const base = `my-${slug || "spell"}`;
+  let id = base;
+  for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+  return id;
 }
