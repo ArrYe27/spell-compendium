@@ -2,6 +2,7 @@
   {
     "name": "Core 5e",
     "classes": [
+      "Artificer",
       "Bard",
       "Cleric",
       "Druid",
