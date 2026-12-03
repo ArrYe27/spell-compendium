@@ -11,6 +11,8 @@ type Props = {
   filters: SpellFilters;
   sources: string[];
   classGroups: ClassGroup[];
+  /** True when at least one spell lists no class. */
+  hasClassless: boolean;
   onChange: (patch: Partial<SpellFilters>) => void;
 };
 
@@ -22,7 +24,7 @@ const COMPONENT_FLAGS = [
   { key: "verbalOnly", label: "Verbal only" },
 ] as const;
 
-export function FilterPanel({ filters, sources, classGroups, onChange }: Props) {
+export function FilterPanel({ filters, sources, classGroups, hasClassless, onChange }: Props) {
   return (
     <div className="filter-panel">
       <fieldset className="filter-group">
@@ -56,6 +58,7 @@ export function FilterPanel({ filters, sources, classGroups, onChange }: Props) 
         groups={classGroups}
         selected={filters.classes}
         onChange={(classes) => onChange({ classes })}
+        showNoClass={hasClassless}
       />
 
       <fieldset className="filter-group">

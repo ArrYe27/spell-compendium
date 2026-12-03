@@ -12,6 +12,11 @@ type Props = {
   /** Present only for spells made with the in-app form. */
   onEdit?: () => void;
   onDelete?: () => void;
+  /** Step to the neighbouring spell in the current list; absent at either end. */
+  onPrev?: () => void;
+  onNext?: () => void;
+  /** e.g. "12 of 169", shown between the arrows. */
+  position?: string;
 };
 
 export function SpellDetail({
@@ -21,8 +26,28 @@ export function SpellDetail({
   onClose,
   onEdit,
   onDelete,
+  onPrev,
+  onNext,
+  position,
 }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  // Left/Right arrow keys step through the list.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowLeft" && onPrev) onPrev();
+      if (e.key === "ArrowRight" && onNext) onNext();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onPrev, onNext]);
+
+  // Start each newly shown spell at the top.
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 });
+  }, [spell.id]);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -39,6 +64,8 @@ export function SpellDetail({
     };
   }, [onClose]);
 
+  const hasNav = Boolean(onPrev || onNext);
+
   const subtitle =
     spell.level === 0
       ? `${spell.school} cantrip`
@@ -46,6 +73,31 @@ export function SpellDetail({
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-stage">
+        {hasNav && (
+          <button
+            type="button"
+            className="side-nav side-nav-prev"
+            aria-label="Previous spell"
+            title="Previous spell (←)"
+            disabled={!onPrev}
+            onClick={(e) => {
+              e.stopPropagation();
+              onPrev?.();
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <polyline
+                points="15 5 8 12 15 19"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        )}
       <article
         className="modal"
         role="dialog"
@@ -63,6 +115,7 @@ export function SpellDetail({
             </p>
           </div>
           <div className="modal-actions">
+            {position && <span className="spell-nav-position">{position}</span>}
             <FavoriteButton name={spell.name} active={favorite} onToggle={onToggleFavorite} />
             <button
               ref={closeRef}
@@ -76,7 +129,7 @@ export function SpellDetail({
           </div>
         </header>
 
-        <div className="modal-body">
+        <div className="modal-body" ref={bodyRef}>
           <dl className="stat-grid">
             <Stat label="Casting time" value={spell.castingTime} />
             <Stat label="Range" value={spell.range} />
@@ -113,6 +166,31 @@ export function SpellDetail({
           )}
         </div>
       </article>
+        {hasNav && (
+          <button
+            type="button"
+            className="side-nav side-nav-next"
+            aria-label="Next spell"
+            title="Next spell (→)"
+            disabled={!onNext}
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext?.();
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <polyline
+                points="9 5 16 12 9 19"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        )}
+      </div>
     </div>
   );
 }

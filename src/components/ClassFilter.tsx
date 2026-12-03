@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NO_CLASS } from "../lib/filterSpells";
 import type { ClassGroup } from "../lib/groupClasses";
 import { Chips } from "./ChipGroup";
 
@@ -6,6 +7,8 @@ type Props = {
   groups: ClassGroup[];
   selected: string[];
   onChange: (selected: string[]) => void;
+  /** Offer a "No class listed" option (when some spells have no class). */
+  showNoClass: boolean;
 };
 
 /**
@@ -13,7 +16,7 @@ type Props = {
  * list stays short as more books add classes. The first group starts open;
  * a group with something selected opens too, until the user toggles it.
  */
-export function ClassFilter({ groups, selected, onChange }: Props) {
+export function ClassFilter({ groups, selected, onChange, showNoClass }: Props) {
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
 
   return (
@@ -48,6 +51,15 @@ export function ClassFilter({ groups, selected, onChange }: Props) {
           );
         })}
       </div>
+      {(showNoClass || selected.includes(NO_CLASS)) && (
+        <div className="no-class-option">
+          <Chips
+            options={[{ value: NO_CLASS, label: "No class listed" }]}
+            selected={selected}
+            onChange={onChange}
+          />
+        </div>
+      )}
     </fieldset>
   );
 }

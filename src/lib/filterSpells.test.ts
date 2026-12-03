@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_FILTERS,
+  NO_CLASS,
   countActiveFilters,
   filterSpells,
   sortSpells,
@@ -92,6 +93,16 @@ describe("filterSpells", () => {
       "fireball",
       "hb-quiet-step",
     ]);
+  });
+
+  it('matches spells with no class when "no class" is selected', () => {
+    const classless = makeSpell({ id: "orphan", classes: [] });
+    const all = [...spells, classless];
+    const pick = (classes: string[]) =>
+      filterSpells(all, { ...DEFAULT_FILTERS, classes }).map((s) => s.id);
+    expect(pick([NO_CLASS])).toEqual(["orphan"]);
+    expect(pick([NO_CLASS, "Rogue"])).toEqual(["hb-quiet-step", "orphan"]);
+    expect(pick(["Rogue"])).toEqual(["hb-quiet-step"]);
   });
 
   it("combines categories with AND", () => {

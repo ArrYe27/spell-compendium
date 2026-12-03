@@ -62,9 +62,18 @@ export default function App() {
     [spells, spellId],
   );
   const closeDetail = useCallback(() => setSpellId(null), [setSpellId]);
+
+  // Previous / next spell in the list as currently filtered and sorted.
+  const selectedIndex = selected ? visible.findIndex((s) => s.id === selected.id) : -1;
+  const prevId = selectedIndex > 0 ? visible[selectedIndex - 1].id : null;
+  const nextId =
+    selectedIndex >= 0 && selectedIndex < visible.length - 1 ? visible[selectedIndex + 1].id : null;
+  const goPrev = useCallback(() => prevId && setSpellId(prevId), [prevId, setSpellId]);
+  const goNext = useCallback(() => nextId && setSpellId(nextId), [nextId, setSpellId]);
   const closeForm = useCallback(() => setEditing(null), []);
 
   const existingIds = useMemo(() => new Set(spells.map((s) => s.id)), [spells]);
+  const hasClassless = useMemo(() => spells.some((s) => s.classes.length === 0), [spells]);
   const classOptions = useMemo(() => classGroups.flatMap((g) => g.classes), [classGroups]);
 
   async function handleSave(spell: Spell, replaceId?: string) {
@@ -104,6 +113,7 @@ export default function App() {
             filters={filters}
             sources={sources}
             classGroups={classGroups}
+            hasClassless={hasClassless}
             onChange={setFilters}
           />
           <BookManager onChange={reload} refreshKey={spells} />
@@ -185,6 +195,9 @@ export default function App() {
           onClose={closeDetail}
           onEdit={customIds.has(selected.id) ? () => setEditing(selected) : undefined}
           onDelete={customIds.has(selected.id) ? () => void handleDelete(selected) : undefined}
+          onPrev={prevId ? goPrev : undefined}
+          onNext={nextId ? goNext : undefined}
+          position={selectedIndex >= 0 ? `${selectedIndex + 1} of ${visible.length}` : undefined}
         />
       )}
 

@@ -22,7 +22,7 @@ npm run build    # type-check and build for production into dist/
 
 - Fuzzy search over spell names and descriptions (Fuse.js)
 - Level tabs (All, Cantrip, 1st to 9th) above a table of spells, each showing how many spells match
-- Filters for source book, school, class, components, concentration and ritual. Different categories combine with AND; multiple picks inside one category combine with OR.
+- Filters for source book, school, class (including "No class listed" for spells no class list includes), components, concentration and ritual. Different categories combine with AND; multiple picks inside one category combine with OR.
 - Sort by name or level
 - Spell detail view with every field
 - Light, dark or automatic theme (View menu), in a gold colour palette

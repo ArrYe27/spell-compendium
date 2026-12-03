@@ -194,6 +194,12 @@ a {
   color: var(--accent);
 }
 
+.no-class-option {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border);
+}
+
 .group-toggle + .chips {
   margin: 0.2rem 0 0.4rem;
 }
@@ -765,6 +771,90 @@ a {
 .modal-actions .icon-button {
   font-size: 1rem;
 }
+
+.spell-nav-position {
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card with a previous / next arrow on each side */
+
+.modal-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  width: 100%;
+  max-height: 100%;
+}
+
+.modal-stage .modal {
+  flex: 0 1 44rem;
+  min-width: 0;
+  max-height: calc(100vh - 2rem);
+}
+
+.side-nav {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+}
+
+.side-nav:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.side-nav:disabled {
+  /* keep its space so the card doesn't shift at the ends of the list */
+  visibility: hidden;
+}
+
+@media (max-width: 800px) {
+  .spell-nav-position {
+    display: none;
+  }
+
+  .modal-stage {
+    align-self: stretch;
+    align-items: flex-end;
+  }
+
+  .modal-stage .modal {
+    flex-basis: 100%;
+    max-height: 92vh;
+  }
+
+  /* On phones the arrows float over the card's edges */
+  .side-nav {
+    position: fixed;
+    top: 50%;
+    z-index: 11;
+    width: 2.5rem;
+    height: 2.5rem;
+    opacity: 0.9;
+  }
+
+  .side-nav-prev {
+    left: 0.35rem;
+  }
+
+  .side-nav-next {
+    right: 0.35rem;
+  }
+}
+
 
 .modal-actions .icon-button:hover,
 .modal-actions .star:hover {

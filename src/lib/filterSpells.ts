@@ -1,5 +1,8 @@
 import type { Spell } from "../types/spell";
 
+/** Value in the class filter meaning "spells that list no class at all". */
+export const NO_CLASS = "(none)";
+
 export type TriState = "any" | "yes" | "no";
 export type SortKey = "name" | "level";
 
@@ -57,7 +60,8 @@ export function filterSpells(
       matchesAny(filters.levels, spell.level) &&
       matchesAny(filters.schools, spell.school) &&
       (filters.classes.length === 0 ||
-        spell.classes.some((c) => filters.classes.includes(c))) &&
+        spell.classes.some((c) => filters.classes.includes(c)) ||
+        (spell.classes.length === 0 && filters.classes.includes(NO_CLASS))) &&
       (!filters.noMaterial || m === null) &&
       (!filters.noSomatic || !s) &&
       (!filters.verbalOnly || (v && !s && m === null)) &&
